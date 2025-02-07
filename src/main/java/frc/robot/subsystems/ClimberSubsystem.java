@@ -21,6 +21,7 @@ public class ClimberSubsystem extends SubsystemBase {
   }
 
   public void setMotor(double speed) {
+    speed = 1.0
   ClimberMotor.set(speed);
   }
 

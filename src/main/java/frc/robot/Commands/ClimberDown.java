@@ -10,6 +10,8 @@ import frc.robot.subsystems.ClimberSubsystem;
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class ClimberDown extends Command {
 
+  double speed = 1.0;
+
   private final ClimberSubsystem climberSubsystem;
 
   /** Creates a new ClimberDown. */
@@ -26,14 +28,12 @@ public class ClimberDown extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    climberSubsystem.setMotor(0.75);
+    climberSubsystem.setMotor(speed);
   }
 
   // Called once the command ends or is interrupted.
   @Override
-  public void end(boolean interrupted) {
-    climberSubsystem.setMotor(0);
-  }
+  public void end(boolean interrupted) {}
 
   // Returns true when the command should end.
   @Override

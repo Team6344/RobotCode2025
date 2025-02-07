@@ -38,7 +38,7 @@ public class RobotContainer {
     private final ClimberSubsystem climberSubsystem = new ClimberSubsystem();
 
     private final CommandXboxController joystick = new CommandXboxController(0);
-    private final CommandJoystick operator_joystick = new Joystick(1);
+    private final CommandJoystick operator_joystick = new CommandJoystick(1);
 
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
@@ -77,9 +77,7 @@ public class RobotContainer {
         drivetrain.registerTelemetry(logger::telemeterize);
 
         //operator button code
-        if(operator_joystick.getRawButton(5)) {
-            new ClimberDown(climberSubsystem);
-        }
+        new JoystickButton(operator_joystick.Trigger).onTrue(ClimberDown(climberSubsystem));
     }
 
     public Command getAutonomousCommand() {
